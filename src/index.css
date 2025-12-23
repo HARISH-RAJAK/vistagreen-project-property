@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Vista Greens Premium Color Palette */
+    --background: 45 20% 97%;
+    --foreground: 162 40% 10%;
+
+    --card: 45 25% 98%;
+    --card-foreground: 162 40% 10%;
+
+    --popover: 45 25% 98%;
+    --popover-foreground: 162 40% 10%;
+
+    /* Deep Forest Green - Primary */
+    --primary: 162 58% 14%;
+    --primary-foreground: 45 25% 98%;
+
+    /* Gold Accent */
+    --secondary: 43 54% 54%;
+    --secondary-foreground: 162 40% 10%;
+
+    /* Muted tones */
+    --muted: 45 15% 92%;
+    --muted-foreground: 162 20% 40%;
+
+    /* Accent - lighter green */
+    --accent: 162 35% 25%;
+    --accent-foreground: 45 25% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 45 20% 88%;
+    --input: 45 20% 88%;
+    --ring: 43 54% 54%;
+
+    --radius: 0.5rem;
+
+    /* Custom Vista Greens tokens */
+    --gold: 43 54% 54%;
+    --gold-light: 43 60% 70%;
+    --gold-dark: 43 50% 40%;
+    --forest: 162 58% 14%;
+    --forest-light: 162 45% 25%;
+    --cream: 45 25% 96%;
+    --cream-dark: 45 20% 90%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 54% 54%), hsl(43 60% 65%));
+    --gradient-forest: linear-gradient(135deg, hsl(162 58% 14%), hsl(162 45% 20%));
+    --gradient-hero: linear-gradient(180deg, hsl(162 58% 14% / 0.85), hsl(162 58% 14% / 0.6));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(162 58% 14% / 0.08);
+    --shadow-gold: 0 4px 30px hsl(43 54% 54% / 0.25);
+    --shadow-card: 0 8px 40px hsl(162 58% 14% / 0.06);
+    --shadow-elevated: 0 20px 60px hsl(162 58% 14% / 0.12);
+
+    /* Sidebar */
+    --sidebar-background: 45 25% 98%;
+    --sidebar-foreground: 162 40% 10%;
+    --sidebar-primary: 162 58% 14%;
+    --sidebar-primary-foreground: 45 25% 98%;
+    --sidebar-accent: 45 15% 92%;
+    --sidebar-accent-foreground: 162 40% 10%;
+    --sidebar-border: 45 20% 88%;
+    --sidebar-ring: 43 54% 54%;
+  }
+
+  .dark {
+    --background: 162 40% 8%;
+    --foreground: 45 25% 95%;
+
+    --card: 162 35% 12%;
+    --card-foreground: 45 25% 95%;
+
+    --popover: 162 35% 12%;
+    --popover-foreground: 45 25% 95%;
+
+    --primary: 43 54% 54%;
+    --primary-foreground: 162 40% 8%;
+
+    --secondary: 162 45% 20%;
+    --secondary-foreground: 45 25% 95%;
+
+    --muted: 162 30% 18%;
+    --muted-foreground: 45 20% 70%;
+
+    --accent: 43 54% 54%;
+    --accent-foreground: 162 40% 8%;
+
+    --border: 162 30% 20%;
+    --input: 162 30% 20%;
+    --ring: 43 54% 54%;
+
+    --sidebar-background: 162 35% 10%;
+    --sidebar-foreground: 45 25% 95%;
+    --sidebar-primary: 43 54% 54%;
+    --sidebar-primary-foreground: 162 40% 8%;
+    --sidebar-accent: 162 30% 18%;
+    --sidebar-accent-foreground: 45 25% 95%;
+    --sidebar-border: 162 30% 20%;
+    --sidebar-ring: 43 54% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  .bg-gradient-gold {
+    background-image: var(--gradient-gold);
+  }
+
+  .bg-gradient-forest {
+    background-image: var(--gradient-forest);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Gold border glow effect */
+  .glow-gold {
+    @apply relative;
+  }
+
+  .glow-gold::after {
+    content: '';
+    @apply absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300;
+    box-shadow: 0 0 30px hsl(43 54% 54% / 0.4);
+  }
+
+  .glow-gold:hover::after {
+    @apply opacity-100;
+  }
+
+  /* Luxury card hover */
+  .luxury-card {
+    @apply bg-card rounded-xl p-6 transition-all duration-500 ease-out;
+    box-shadow: var(--shadow-card);
+  }
+
+  .luxury-card:hover {
+    @apply -translate-y-2;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Gold underline animation */
+  .gold-underline {
+    @apply relative inline-block;
+  }
+
+  .gold-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-500 ease-out;
+    background: hsl(var(--gold));
+  }
+
+  .gold-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Fade in animation */
+  .fade-in-up {
+    @apply opacity-0 translate-y-8;
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Stagger children animation */
+  .stagger-children > * {
+    @apply opacity-0 translate-y-6;
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+  /* Parallax container */
+  .parallax-container {
+    @apply relative overflow-hidden;
+  }
+
+  .parallax-bg {
+    @apply absolute inset-0 bg-cover bg-center;
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  /* Container max width */
+  .container-luxury {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Smooth number animation */
+  .animate-number {
+    animation: countUp 2s ease-out forwards;
+  }
+
+  @keyframes countUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
